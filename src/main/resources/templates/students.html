@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student List</title>
+</head>
+<body>
+
+<h1>Student List</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Student No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Class Group</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.matricNumber}"></td>
+        <td th:text="${student.firstName + ' ' + student.lastName}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.department.departmentName}"></td>
+        <td th:text="${student.classGroup.groupName}"></td>
+        <td th:text="${student.status}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
